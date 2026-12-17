@@ -45,6 +45,12 @@ def load_data() -> pd.DataFrame:
     return df.drop_duplicates(subset="text").reset_index(drop=True)
 
 
+def split_data(df: pd.DataFrame):
+    """The 80/20 split used for training and for every evaluation (evaluate_llm.py too)."""
+    return train_test_split(df["text"], df["label"], test_size=0.2, stratify=df["label"],
+                            random_state=SEED)
+
+
 def build_pipeline() -> Pipeline:
     return Pipeline([
         ("tfidf", TfidfVectorizer(sublinear_tf=True, min_df=3, max_df=0.9,
@@ -58,8 +64,7 @@ def main() -> None:
     print(f"{len(df)} articles after cleaning "
           f"({(df.label == 0).sum()} real, {(df.label == 1).sum()} fake)")
 
-    X_train, X_test, y_train, y_test = train_test_split(
-        df["text"], df["label"], test_size=0.2, stratify=df["label"], random_state=SEED)
+    X_train, X_test, y_train, y_test = split_data(df)
 
     pipeline = build_pipeline().fit(X_train, y_train)
     predictions = pipeline.predict(X_test)
