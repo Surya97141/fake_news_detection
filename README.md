@@ -6,6 +6,8 @@ articles, and shows which words drove each decision. An LLM on Groq can give a s
 opinion that judges the content rather than the style, and a script measures the two
 against each other. It comes with a Streamlit app and a small Flask API.
 
+**Live app:** https://fakenewsdetection-4zgmkubgjbstfzkusux5xx.streamlit.app/
+
 The first version was built at the Galgotias Creator Hackathon in May 2025.
 
 ## Results
