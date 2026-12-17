@@ -1,0 +1,5 @@
+# Retraining (train.py) and the Flask app (app.py, test_api.py)
+-r requirements.txt
+pandas==3.1.2
+flask==3.1.2
+requests==2.32.5

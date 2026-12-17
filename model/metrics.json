@@ -1,0 +1,6 @@
+{
+  "test_size": 7728,
+  "accuracy": 0.9849,
+  "macro_f1": 0.9847,
+  "scikit_learn": "1.10.0"
+}

@@ -60,10 +60,16 @@
         })
         .then(response => response.json())
         .then(data => {
-            document.getElementById("result").innerHTML = "Prediction: " + data.prediction;
+            const result = document.getElementById("result");
+            if (data.error) {
+                result.textContent = "Error: " + data.error;
+            } else {
+                const fake = Math.round(data.fake_probability * 100);
+                result.textContent = "Prediction: " + data.prediction + " (" + fake + "% probability fake)";
+            }
         })
         .catch(error => {
-            document.getElementById("result").innerHTML = "Error: " + error;
+            document.getElementById("result").textContent = "Error: " + error;
         });
     }
     </script>
