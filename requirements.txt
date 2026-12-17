@@ -1,5 +1,8 @@
-flask
-flask-cors
-joblib
-scikit-learn
-pandas
+# What the Streamlit app needs (Streamlit Community Cloud installs this file).
+# scikit-learn, numpy and scipy are pinned to the versions that trained
+# model/pipeline.joblib: a pickled model can fail to load on other versions.
+streamlit==1.68.0
+scikit-learn==1.10.0
+numpy==2.5.5
+scipy==1.18.1
+joblib==1.6.0
