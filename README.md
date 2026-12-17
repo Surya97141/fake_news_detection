@@ -83,7 +83,27 @@ and writes `model/llm_comparison.json`: accuracy for each, how often the LLM ans
 paced for the free tier (about 10 minutes) and resumes where it stopped if it hits the
 daily limit. Once that file is committed, the app shows the table too.
 
-Results: _not run yet. Run `GROQ_API_KEY=... python evaluate_llm.py` and add them here._
+Results on 80 held-out articles (December 2026):
+
+| | Trained classifier | `openai/gpt-oss-120b` |
+|---|---|---|
+| Accuracy | 98.8% (79/80) | 60.0% (48/80) |
+| Accuracy when it gave an answer | 98.8% | 77.4% (48/62) |
+| Answered "uncertain" | never | 22.5% (18/80) |
+| Time per article | about 3 ms | about 1.4 s |
+
+| LLM answer | on real articles | on fake articles |
+|---|---|---|
+| real | 24 | 4 |
+| fake | 10 | 24 |
+| uncertain | 6 | 12 |
+
+The two agreed on 59% of the articles. The classifier wins easily here, but that's
+partly home advantage: it was trained on these two sources and picks up their styles,
+while the LLM sees each article cold and has to judge the content. The LLM's mistakes
+point the same way: it called 10 of the 40 genuine Reuters stories fake, and it hedged on fake articles more often than it
+was fooled by them. Neither is a fact-checker; they're useful in different ways, which
+is why the app shows both.
 
 ## Running it
 
