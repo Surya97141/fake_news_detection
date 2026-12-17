@@ -1,0 +1,11 @@
+{
+  "articles": 80,
+  "llm_model": "openai/gpt-oss-120b",
+  "classifier_accuracy": 0.9875,
+  "llm_accuracy": 0.6,
+  "llm_uncertain_share": 0.225,
+  "llm_accuracy_when_decided": 0.7742,
+  "agreement": 0.5875,
+  "classifier_seconds_per_article": 0.0028,
+  "llm_seconds_per_article": 1.39
+}

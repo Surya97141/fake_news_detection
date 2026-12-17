@@ -1,5 +1,6 @@
-# Retraining (train.py) and the Flask app (app.py, test_api.py)
+# Retraining (train.py), the LLM comparison (evaluate_llm.py), the Flask app and tests
 -r requirements.txt
 pandas==3.1.2
 flask==3.1.2
 requests==2.32.5
+pytest==9.2.0
